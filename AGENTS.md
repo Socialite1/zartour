@@ -1,0 +1,1 @@
+- Keep merchandise-challenge verification and reward issuance in database RPCs; client-written progress or claims would be forgeable.

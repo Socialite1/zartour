@@ -666,6 +666,272 @@ export type Database = {
         }
         Relationships: []
       }
+      patron_challenge_sites: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          location_id: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          location_id: string
+          sort_order: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          location_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patron_challenge_sites_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: true
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patron_challenge_sites_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: true
+            referencedRelation: "locations_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patron_pin_attempts: {
+        Row: {
+          attempted_at: string
+          id: string
+          succeeded: boolean
+          user_id: string
+          vendor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string
+          id?: string
+          succeeded?: boolean
+          user_id: string
+          vendor_id: string
+        }
+        Update: {
+          attempted_at?: string
+          id?: string
+          succeeded?: boolean
+          user_id?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patron_pin_attempts_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "patron_vendors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patron_reward_claims: {
+        Row: {
+          collected_at: string | null
+          collected_by: string | null
+          created_at: string
+          id: string
+          redemption_code: string
+          reward_type: string
+          shirt_size: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          collected_at?: string | null
+          collected_by?: string | null
+          created_at?: string
+          id?: string
+          redemption_code: string
+          reward_type: string
+          shirt_size?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          collected_at?: string | null
+          collected_by?: string | null
+          created_at?: string
+          id?: string
+          redemption_code?: string
+          reward_type?: string
+          shirt_size?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      patron_site_visits: {
+        Row: {
+          checkin_id: string
+          id: string
+          location_id: string
+          user_id: string
+          visited_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checkin_id: string
+          id?: string
+          location_id: string
+          user_id: string
+          visited_at?: string
+        }
+        Update: {
+          checkin_id?: string
+          id?: string
+          location_id?: string
+          user_id?: string
+          visited_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patron_site_visits_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: true
+            referencedRelation: "checkins"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patron_site_visits_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patron_site_visits_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patron_vendor_purchases: {
+        Row: {
+          id: string
+          purchase_date: string
+          receipt_path: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string
+          user_id: string
+          vendor_id: string
+          verification_method: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          purchase_date?: string
+          receipt_path?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          user_id: string
+          vendor_id: string
+          verification_method: string
+        }
+        Update: {
+          id?: string
+          purchase_date?: string
+          receipt_path?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          user_id?: string
+          vendor_id?: string
+          verification_method?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patron_vendor_purchases_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "patron_vendors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patron_vendor_secrets: {
+        Row: {
+          pin_hash: string
+          pin_salt: string
+          updated_at: string
+          vendor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          pin_hash: string
+          pin_salt: string
+          updated_at?: string
+          vendor_id: string
+        }
+        Update: {
+          pin_hash?: string
+          pin_salt?: string
+          updated_at?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patron_vendor_secrets_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: true
+            referencedRelation: "patron_vendors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patron_vendors: {
+        Row: {
+          business_name: string
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          qr_code_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_name: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          qr_code_id?: string
+        }
+        Update: {
+          business_name?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          qr_code_id?: string
+        }
+        Relationships: []
+      }
       point_rewards: {
         Row: {
           created_at: string
@@ -1196,6 +1462,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      configure_patron_challenge_sites: {
+        Args: { p_location_ids: string[] }
+        Returns: Json
+      }
+      create_patron_reward_claim: {
+        Args: { p_reward_type: string; p_shirt_size?: string }
+        Returns: Json
+      }
       get_location_by_qr: { Args: { p_qr_code_id: string }; Returns: Json }
       get_makgabeng_wall: {
         Args: Record<PropertyKey, never>
@@ -1214,12 +1488,33 @@ export type Database = {
       }
       is_club_member: { Args: { _user_id: string }; Returns: boolean }
       join_zartour_club: { Args: Record<PropertyKey, never>; Returns: Json }
+      redeem_patron_reward: {
+        Args: { p_redemption_code: string }
+        Returns: Json
+      }
+      review_patron_vendor_purchase: {
+        Args: { p_decision: string; p_purchase_id: string }
+        Returns: Json
+      }
+      set_patron_vendor_pin: {
+        Args: { p_pin: string; p_vendor_id: string }
+        Returns: Json
+      }
       submit_makgabeng_checkpoint: {
         Args: {
           _answer: string
           _checkpoint: number
           _choice: string
           _photo_path: string
+        }
+        Returns: Json
+      }
+      submit_patron_vendor_purchase: {
+        Args: {
+          p_method: string
+          p_pin?: string
+          p_receipt_path?: string
+          p_vendor_qr_code_id: string
         }
         Returns: Json
       }
