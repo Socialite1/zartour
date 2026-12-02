@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accommodation_id: string
           check_in_date: string
@@ -74,6 +75,7 @@ export type Database = {
           price_range: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           contact_email?: string | null
@@ -123,6 +125,7 @@ export type Database = {
           name: string
           required_checkins: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -148,6 +151,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           checkin_id: string
           created_at?: string
@@ -180,6 +184,7 @@ export type Database = {
           points_earned: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -226,6 +231,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -256,6 +262,7 @@ export type Database = {
           points_awarded: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -280,6 +287,7 @@ export type Database = {
           points_earned: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -321,6 +329,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -370,6 +379,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -409,6 +419,7 @@ export type Database = {
           is_approved: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_name: string
           contact_email?: string | null
@@ -440,6 +451,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback_text?: string | null
@@ -485,6 +497,7 @@ export type Database = {
           question_order: number
           question_text: string
         }
+        ComputedFields: never
         Insert: {
           correct_option: string
           created_at?: string
@@ -532,6 +545,7 @@ export type Database = {
           location_id: string
           story_text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fun_fact?: string | null
@@ -581,6 +595,7 @@ export type Database = {
           quest_task: string | null
           time_restriction: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           checkin_type?: string
@@ -628,6 +643,7 @@ export type Database = {
           points_awarded: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           checkpoint: number
@@ -658,6 +674,7 @@ export type Database = {
           reward_description: string | null
           reward_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -688,6 +705,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -723,6 +741,7 @@ export type Database = {
           quest_id: string
           step_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           location_id: string
@@ -766,17 +785,18 @@ export type Database = {
           id: string
           path_number: number
           quest_id: string
-          response_data: Json
+          response_data: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
           id?: string
           path_number: number
           quest_id: string
-          response_data?: Json
+          response_data?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -786,7 +806,7 @@ export type Database = {
           id?: string
           path_number?: number
           quest_id?: string
-          response_data?: Json
+          response_data?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -803,6 +823,7 @@ export type Database = {
           total_steps: number
           type: Database["public"]["Enums"]["quest_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -840,6 +861,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order: number
@@ -866,6 +888,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           created_at?: string
@@ -905,6 +928,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_id: string
           earned_at?: string
@@ -937,6 +961,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
@@ -974,6 +999,7 @@ export type Database = {
           selected_option: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1009,6 +1035,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           id?: string
@@ -1041,6 +1068,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1062,6 +1090,7 @@ export type Database = {
           team_id: string
           voter_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -1106,6 +1135,7 @@ export type Database = {
           name: string | null
           points_reward: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -1131,6 +1161,7 @@ export type Database = {
           name: string | null
           vote_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       top_events: {
@@ -1146,6 +1177,7 @@ export type Database = {
           title: string | null
           venue: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1160,10 +1192,13 @@ export type Database = {
         Returns: undefined
       }
       checkin_to_event: { Args: { p_event_id: string }; Returns: Json }
-      claim_daily_login_bonus: { Args: never; Returns: Json }
+      claim_daily_login_bonus: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_location_by_qr: { Args: { p_qr_code_id: string }; Returns: Json }
       get_makgabeng_wall: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           first_name: string
@@ -1178,7 +1213,7 @@ export type Database = {
         Returns: boolean
       }
       is_club_member: { Args: { _user_id: string }; Returns: boolean }
-      join_zartour_club: { Args: never; Returns: Json }
+      join_zartour_club: { Args: Record<PropertyKey, never>; Returns: Json }
       submit_makgabeng_checkpoint: {
         Args: {
           _answer: string
