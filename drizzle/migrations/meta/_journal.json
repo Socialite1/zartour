@@ -8,6 +8,13 @@
       "when": 1796190665170,
       "tag": "0000_ga_mphahlele_patron_challenge",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796290702287,
+      "tag": "0001_patron_challenge_validation_and_index",
+      "breakpoints": true
     }
   ]
 }
