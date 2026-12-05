@@ -27,6 +27,7 @@ const VoteAdmin = lazy(() => import("./pages/VoteAdmin"));
 const Club = lazy(() => import("./pages/Club"));
 const Events = lazy(() => import("./pages/Events"));
 const EventDetail = lazy(() => import("./pages/EventDetail"));
+const PatronChallenge = lazy(() => import("./pages/PatronChallenge"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -94,6 +95,7 @@ const App = () => (
               <Route path="/leaderboard-vote" element={<Navigate to="/leaderboard" replace />} />
               <Route path="/vote-admin" element={<ProtectedRoute><VoteAdmin /></ProtectedRoute>} />
               <Route path="/club" element={<ProtectedRoute><Club /></ProtectedRoute>} />
+              <Route path="/patron-challenge" element={<ProtectedRoute><PatronChallenge /></ProtectedRoute>} />
               <Route path="/events" element={<ProtectedRoute><Events /></ProtectedRoute>} />
               <Route path="/events/:id" element={<ProtectedRoute><EventDetail /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />

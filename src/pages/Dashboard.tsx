@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import AppLayout from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { QrCode, Trophy, MapPin, Sparkles, Shield, Building2, Search, Vote as VoteIcon, Crown, PartyPopper } from "lucide-react";
+import { QrCode, Trophy, MapPin, Sparkles, Shield, Building2, Search, Vote as VoteIcon, Crown, PartyPopper, ShoppingBag } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import RewardClaimBanner from "@/components/RewardClaimBanner";
 import DailyLoginBanner from "@/components/DailyLoginBanner";
@@ -129,6 +129,22 @@ export default function Dashboard() {
                 <p className="font-display font-bold text-lg">Scan & Check In</p>
                 <p className="text-sm opacity-80">Visit a location to earn points</p>
               </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Ga-Mphahlele merchandise challenge */}
+        <Link to="/patron-challenge">
+          <Card className="border-primary/40 hover:bg-muted/30 transition-colors cursor-pointer">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
+                <ShoppingBag className="w-5 h-5 text-primary" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-display font-bold">7 + 7 Patron Challenge</p>
+                <p className="text-xs text-muted-foreground">Visit seven sites and shop with seven local businesses</p>
+              </div>
+              <span className="text-xs font-semibold text-primary">Open</span>
             </CardContent>
           </Card>
         </Link>

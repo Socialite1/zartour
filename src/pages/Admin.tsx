@@ -12,9 +12,10 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { QRCodeSVG } from "qrcode.react";
-import { Plus, Pencil, Trash2, QrCode, MapPin, Download, Users, Building2, CheckCircle2, XCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, QrCode, MapPin, Download, Users, Building2, CheckCircle2, XCircle, PackageCheck } from "lucide-react";
 import { toast } from "sonner";
 import UserManagement from "@/components/admin/UserManagement";
+import PatronChallengeAdmin from "@/components/admin/PatronChallengeAdmin";
 
 interface Location {
   id: string;
@@ -158,10 +159,11 @@ export default function Admin() {
         </div>
 
         <Tabs defaultValue="locations">
-          <TabsList className="w-full">
-            <TabsTrigger value="locations" className="flex-1 gap-1.5"><MapPin className="w-4 h-4" />Locations</TabsTrigger>
-            <TabsTrigger value="guides" className="flex-1 gap-1.5"><Building2 className="w-4 h-4" />Guides</TabsTrigger>
-            <TabsTrigger value="users" className="flex-1 gap-1.5"><Users className="w-4 h-4" />Users</TabsTrigger>
+          <TabsList className="grid h-auto w-full grid-cols-4">
+            <TabsTrigger value="locations" className="gap-1.5 px-1.5"><MapPin className="w-4 h-4" />Locations</TabsTrigger>
+            <TabsTrigger value="guides" className="gap-1.5 px-1.5"><Building2 className="w-4 h-4" />Guides</TabsTrigger>
+            <TabsTrigger value="users" className="gap-1.5 px-1.5"><Users className="w-4 h-4" />Users</TabsTrigger>
+            <TabsTrigger value="challenge" className="gap-1.5 px-1.5"><PackageCheck className="w-4 h-4" />7 + 7</TabsTrigger>
           </TabsList>
 
           <TabsContent value="locations" className="space-y-4 mt-4">
@@ -239,6 +241,9 @@ export default function Admin() {
 
           <TabsContent value="users" className="mt-4">
             <UserManagement />
+          </TabsContent>
+          <TabsContent value="challenge" className="mt-4">
+            <PatronChallengeAdmin />
           </TabsContent>
         </Tabs>
       </div>

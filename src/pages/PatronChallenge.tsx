@@ -217,25 +217,31 @@ export default function PatronChallenge() {
       p_reward_type: rewardType,
       p_shirt_size: rewardType === "shirt" ? shirtSize : null,
     });
-    const result = data as (RewardClaim & { error?: string; success?: boolean }) | null;
+    const result = data as unknown as {
+      claim_id?: string;
+      reward_type?: string;
+      shirt_size?: string | null;
+      redemption_code?: string;
+      status?: string;
+      error?: string;
+    } | null;
     if (error || result?.error) {
       toast.error(result?.error ?? "Could not issue pickup pass");
       return;
     }
     if (result?.redemption_code) {
       setClaim({
-        id: result.id,
-        reward_type: result.reward_type,
-        shirt_size: result.shirt_size,
+        id: result.claim_id ?? "issued-claim",
+        reward_type: result.reward_type ?? rewardType,
+        shirt_size: result.shirt_size ?? null,
         redemption_code: result.redemption_code,
-        status: result.status,
-        created_at: result.created_at ?? new Date().toISOString(),
+        status: result.status ?? "ready",
+        created_at: new Date().toISOString(),
       });
       toast.success("Your merchandise pickup pass is ready");
     }
   };
 
-  const siteIds = sites.map((site) => site.locations?.id).filter((id): id is string => Boolean(id));
   const today = new Date().toISOString().slice(0, 10);
 
   if (loading) {
@@ -244,7 +250,7 @@ export default function PatronChallenge() {
 
   return (
     <AppLayout>
-      <main className="space-y-6 p-4 pb-8 animate-fade-in">
+      <div className="space-y-6 p-4 pb-8 animate-fade-in">
         <header className="rounded-md bg-primary p-5 text-primary-foreground">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -292,7 +298,7 @@ export default function PatronChallenge() {
                       <p className="truncate text-sm font-semibold">{location.name}</p>
                       <p className="text-xs text-muted-foreground">{visited ? "Visited" : "Not yet visited"}</p>
                     </div>
-                    {location.latitude !== null || location.longitude !== null ? (
+                    {location.latitude !== null && location.longitude !== null ? (
                       <Button variant="ghost" size="icon" aria-label={`Directions to ${location.name}`} title="Directions" onClick={() => openMaps(location)}><Navigation className="size-4" /></Button>
                     ) : (
                       <MapPin className="mr-2 size-4 text-muted-foreground" />
@@ -382,7 +388,7 @@ export default function PatronChallenge() {
             <p className="mt-2 text-sm text-muted-foreground">Complete all seven site visits and seven verified business purchases to unlock a cap, T-shirt, bag, or cup.</p>
           )}
         </section>
-      </main>
+      </div>
 
       <Dialog open={!!selectedVendor} onOpenChange={(open) => { if (!open) { setSelectedVendor(null); setPin(""); setReceipt(null); setSearchParams({}); } }}>
         <DialogContent>
