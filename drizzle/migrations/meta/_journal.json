@@ -15,6 +15,20 @@
       "when": 1796290702287,
       "tag": "0001_patron_challenge_validation_and_index",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796563646791,
+      "tag": "0002_patron_site_limit_trigger_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796563659853,
+      "tag": "0003_patron_site_configure_array_validation",
+      "breakpoints": true
     }
   ]
 }
